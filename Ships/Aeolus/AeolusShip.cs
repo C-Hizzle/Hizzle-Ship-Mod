@@ -2,33 +2,32 @@
 using System.Collections.Generic;
 using System.Linq;
 using HarmonyLib;
-using Nanoray.PluginManager
+using Nanoray.PluginManager;
 using Nickel;
 
-namespace DemoMod
+namespace DemoMod;
 
 internal sealed class AeolusShip
 {
 	private static readonly List<Type> ArtifactTypes = [
-		];
+	];
 
 	private static readonly List<Type> CardTypes = [
-		];
+	];
 
 	private static readonly List<Type> RegisterableTypes = [
 		.. ArtifactTypes,
 		.. CardTypes,
-		];
+	];
 
-	internal static IShipEntery ShipEntry { get; private set; } = null!;
+	internal static IShipEntry ShipEntry { get; private set; } = null!;
 
 	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
 		ShipEntry = helper.Content.Ships.RegisterShip("Aeolus", new()
 		{
 			Name = ModEntry.Instance.AnyLocalizations.Bind(["Ship", "Aeolus", "name"]).Localize,
-			Description = ModEntry.Instance.AnyLocalizations.Bind(["Ship", "Aeolus", "Description"]).Localize,
-            UnderChassisSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Aeolus/Aeolus_Chassis.png")).Sprite,
+			Description = ModEntry.Instance.AnyLocalizations.Bind(["Ship", "Aeolus", "desc"]).Localize,
             Ship = new()
 			{
 				ship = new()
@@ -47,7 +46,7 @@ internal sealed class AeolusShip
 						},
                         new()
                         {
-                            type = PType.missle,
+                            type = PType.missiles,
                             skin = helper.Content.Ships.RegisterPart("Aeolus_Bay", new()
                             {
                                 Sprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Aeolus/Aeolus_Bay.png")).Sprite
@@ -89,6 +88,7 @@ internal sealed class AeolusShip
                     new BasicShieldColorless(),
                 ],
 			},
+            UnderChassisSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Aeolus/Aeolus_Chassis.png")).Sprite,
             ExclusiveArtifactTypes = ArtifactTypes.ToHashSet(),
         });
 

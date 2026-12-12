@@ -58,8 +58,8 @@
     },
     "Ship": {
         "Aeolus": {
-            "Name": "Aeolus",
-            "Description": "Placeholder"
+            "name": "Aeolus",
+            "desc": "Placeholder"
         }
     }
 }

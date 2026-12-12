@@ -32,7 +32,7 @@ internal class ModEntry : SimpleMod
      */
     
     internal static readonly List<Type> ShipManagerTypes = [
-        typeof(AeolusShip)
+        typeof(AeolusShip),
     ];
 
     internal static readonly IEnumerable<Type> RegisterableTypes = [
