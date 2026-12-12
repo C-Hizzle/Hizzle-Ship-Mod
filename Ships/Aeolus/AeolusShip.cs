@@ -4,15 +4,17 @@ using System.Linq;
 using HarmonyLib;
 using Nanoray.PluginManager;
 using Nickel;
+using DemoMod.Cards;
 
 namespace DemoMod;
 
-internal sealed class AeolusShip
+internal sealed class AeolusShip : IRegisterable
 {
 	private static readonly List<Type> ArtifactTypes = [
 	];
 
 	private static readonly List<Type> CardTypes = [
+        typeof(PredictiveAutopilot),
 	];
 
 	private static readonly List<Type> RegisterableTypes = [
@@ -21,10 +23,19 @@ internal sealed class AeolusShip
 	];
 
 	internal static IShipEntry ShipEntry { get; private set; } = null!;
+    internal static IDeckEntry ShipDeck { get; private set; } = null!;
 
-	public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
+    public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
 	{
-		ShipEntry = helper.Content.Ships.RegisterShip("Aeolus", new()
+        ShipDeck = helper.Content.Decks.RegisterDeck("Aeolus", new()
+        {
+            Definition = new() { color = new("000000"), titleColor = Colors.black },
+            DefaultCardArt = StableSpr.cards_colorless,
+            BorderSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Frame/Aeolus_Frame.png")).Sprite,
+            Name = ModEntry.Instance.AnyLocalizations.Bind(["Ship", "Aeolus", "Name"]).Localize,
+        });
+        
+        ShipEntry = helper.Content.Ships.RegisterShip("Aeolus", new()
 		{
 			Name = ModEntry.Instance.AnyLocalizations.Bind(["Ship", "Aeolus", "name"]).Localize,
 			Description = ModEntry.Instance.AnyLocalizations.Bind(["Ship", "Aeolus", "desc"]).Localize,
@@ -86,6 +97,7 @@ internal sealed class AeolusShip
                     new CannonColorless(),
                     new DodgeColorless(),
                     new BasicShieldColorless(),
+                    new DemoMod.Cards.PredictiveAutopilot(), //remove this once the artifact is made
                 ],
 			},
             UnderChassisSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Aeolus/Aeolus_Chassis.png")).Sprite,

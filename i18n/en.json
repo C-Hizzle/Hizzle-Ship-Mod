@@ -41,6 +41,9 @@
             "desc": "<c=attack>Attack {0}</c>. If it kills, gain a <c=cardtrait>non-temp</c> <c=card>Ponder</c>.",
             "descB": "<c=attack>Attack {0}</c>. If it kills, gain a <c=cardtrait>non-temp</c> <c=card>Ponder B</c>."
         },
+        "PredictiveAutopilot": {
+            "name": "Predictive Autopilot"
+        },
         
         "Ponder": {
             "name": "Ponder"
