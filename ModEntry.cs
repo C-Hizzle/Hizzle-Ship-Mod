@@ -119,7 +119,7 @@ internal class ModEntry : SimpleMod
          * All the IRegisterable types placed into the static lists at the start of the class are initialized here.
          * This snippet invokes all of them, allowing them to register themselves with the package and helper.
          */
-        foreach (var type in AllRegisterableTypes)
+        foreach (var type in RegisterableTypes) //Not "AllRegisterableTypes, as that made the ship not appear. Thanks rft for the fix.
             AccessTools.DeclaredMethod(type, nameof(IRegisterable.Register))?.Invoke(null, [package, helper]);
         
         /*
