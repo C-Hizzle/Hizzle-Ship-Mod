@@ -30,6 +30,15 @@ internal class ModEntry : SimpleMod
      * All cards and artifacts must be registered before they may be used in the game.
      * In theory only one collection could be used, containing all registrable types, but it is seperated this way for ease of organization.
      */
+    
+    internal static readonly List<Type> ShipManagerTypes = [
+        typeof(AeolusShip)
+    ];
+
+    internal static readonly IEnumerable<Type> RegisterableTypes = [
+        .. ShipManagerTypes,
+    ];
+
     private static List<Type> DemoCommonCardTypes = [
         typeof(LessonPlan),
         typeof(PatternBlock)

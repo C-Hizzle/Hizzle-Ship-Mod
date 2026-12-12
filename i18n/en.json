@@ -55,5 +55,11 @@
             "name": "LEXICON",
             "desc": "Whenever you gain a <c=card>Ponder</c> during combat, it is given the A or B upgrade, alternating."
         }
+    },
+    "Ship": {
+        "Aeolus": {
+            "Name": "Aeolus",
+            "Description": "Placeholder"
+        }
     }
 }
