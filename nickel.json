@@ -1,15 +1,15 @@
 {
-  "UniqueName": "rft.DemoMod",
+  "UniqueName": "HizzleShipMod",
   "Version": "0.1.0",
-  "Author": "rft50",
-  "Description": "A mod demonstrating the basics of modding Cobalt Core.",
+  "Author": "C.Hizzle",
+  "Description": "A mod adding a new ship to the game.",
   "RequiredApiVersion": "1.5.7",
-  "EntryPointAssembly": "DemoMod.dll",
-  "LoadPhase": "AfterDbInit",
-  "Dependencies": [
-    {
-      "UniqueName": "Shockah.Kokoro",
-      "Version": "1.12.1"
-    }
-  ]
+  "EntryPointAssembly": "HizzleShipMod.dll",
+  "LoadPhase": "AfterDbInit"//,
+  //"Dependencies": [
+    //{
+      //"UniqueName": "Shockah.Kokoro",
+      //"Version": "1.12.1"
+    //}
+  //]
 }
