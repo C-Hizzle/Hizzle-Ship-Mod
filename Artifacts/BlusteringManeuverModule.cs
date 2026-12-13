@@ -1,8 +1,9 @@
-﻿using System.Reflection;
-using DemoMod.Actions;
+﻿using DemoMod.Actions;
 using DemoMod.Cards;
 using Nanoray.PluginManager;
 using Nickel;
+using System.Collections.Generic;
+using System.Reflection;
 
 namespace DemoMod.Artifacts;
 
@@ -42,5 +43,18 @@ public class BlusteringManeuverModule : Artifact, IRegisterable
             },
             destination = CardDestination.Deck
         });
+    }
+    public override List<Tooltip>? GetExtraTooltips()
+    {
+        return new List<Tooltip>
+        {
+            new TTCard
+            {
+                card = new EvasionProtocol
+                {
+                    upgrade = Upgrade.A
+                }
+            }
+        };
     }
 }

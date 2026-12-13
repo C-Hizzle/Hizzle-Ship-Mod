@@ -60,17 +60,20 @@
         },
         "PredictiveAutopilot": {
             "name": "PREDICTIVE AUTOPILOT",
-            "desc": "Placeholder"
+            "desc": "At the start of combat, adds 1 <c=card>Evasion Protocol</c> to your hand."
         },
         "BlusteringManeuverModule": {
             "name": "BLUSTERING MANEUVER MODULE",
-            "desc": "Placeholder"
+            "desc": [
+                "Replaces <c=artifact>PREDICTIVE AUTOPILOT</c>.",
+                "At the start of combat, adds 1 <c=card>Evasion Protocol A</c> to your hand."
+            ]
         }
     },
     "Ship": {
         "Aeolus": {
             "name": "Aeolus",
-            "desc": "Placeholder"
+            "desc": "A light interceptor with a built-in autopilot. It's fragile, but enemy shots can go through its wings."
         }
     }
 }

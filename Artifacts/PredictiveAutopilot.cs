@@ -1,4 +1,5 @@
-﻿using System.Reflection;
+﻿using System.Collections.Generic;
+using System.Reflection;
 using DemoMod.Actions;
 using DemoMod.Cards;
 using Nanoray.PluginManager;
@@ -32,5 +33,16 @@ public class PredictiveAutopilot : Artifact, IRegisterable
             card = new EvasionProtocol(),
             destination = CardDestination.Deck
         });
+    }
+
+    public override List<Tooltip>? GetExtraTooltips()
+    {
+        return new List<Tooltip>
+        {
+            new TTCard
+            {
+                card = new EvasionProtocol()
+            }
+        };
     }
 }
