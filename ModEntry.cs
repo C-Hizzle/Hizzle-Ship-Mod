@@ -148,26 +148,26 @@ internal class ModEntry : SimpleMod
             ]
         });
 
-        helper.Content.Characters.V2.RegisterPlayableCharacter("Demo", new PlayableCharacterConfigurationV2
-        {
-            Deck = DemoDeck.Deck,
-            BorderSprite = RegisterSprite(package, "assets/char_frame_dave.png").Sprite,
-            Starters = new StarterDeck
-            {
-                cards = [
-                    new LessonPlan(),
-                    new PatternBlock()
-                ],
+        //helper.Content.Characters.V2.RegisterPlayableCharacter("Demo", new PlayableCharacterConfigurationV2
+        //{
+            //Deck = DemoDeck.Deck,
+            //BorderSprite = RegisterSprite(package, "assets/char_frame_dave.png").Sprite,
+            //Starters = new StarterDeck
+            //{
+                //cards = [
+                    //new LessonPlan(),
+                    //new PatternBlock()
+                //],
                 /*
                  * Some characters have starting artifacts, in addition to starting cards.
                  * This is where they would be added, much like their starter cards.
                  * This can be safely removed if you have no starting artifacts.
                  */
-                artifacts = [
-                ]
-            },
-            Description = AnyLocalizations.Bind(["character", "desc"]).Localize
-        });
+                //artifacts = [
+                //]
+            //},
+            //Description = AnyLocalizations.Bind(["character", "desc"]).Localize
+        //});
 
         /*
          * Statuses are used to achieve many mechanics.

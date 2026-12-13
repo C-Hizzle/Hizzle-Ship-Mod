@@ -5,16 +5,19 @@ using HarmonyLib;
 using Nanoray.PluginManager;
 using Nickel;
 using DemoMod.Cards;
+using DemoMod.Artifacts;
 
 namespace DemoMod;
 
 internal sealed class AeolusShip : IRegisterable
 {
 	private static readonly List<Type> ArtifactTypes = [
-	];
+        typeof(PredictiveAutopilot),
+        typeof(BlusteringManeuverModule),
+    ];
 
 	private static readonly List<Type> CardTypes = [
-        typeof(PredictiveAutopilot),
+        typeof(EvasionProtocol),
 	];
 
 	private static readonly List<Type> RegisterableTypes = [
@@ -29,32 +32,32 @@ internal sealed class AeolusShip : IRegisterable
 	{
         ShipDeck = helper.Content.Decks.RegisterDeck("Aeolus", new()
         {
-            Definition = new() { color = new("000000"), titleColor = Colors.black },
+            Definition = new() { color = new("d5d5d5"), titleColor = Colors.black },
             DefaultCardArt = StableSpr.cards_colorless,
             BorderSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Frame/Aeolus_Frame.png")).Sprite,
             Name = ModEntry.Instance.AnyLocalizations.Bind(["Ship", "Aeolus", "Name"]).Localize,
         });
-        
+
         ShipEntry = helper.Content.Ships.RegisterShip("Aeolus", new()
-		{
-			Name = ModEntry.Instance.AnyLocalizations.Bind(["Ship", "Aeolus", "name"]).Localize,
-			Description = ModEntry.Instance.AnyLocalizations.Bind(["Ship", "Aeolus", "desc"]).Localize,
+        {
+            Name = ModEntry.Instance.AnyLocalizations.Bind(["Ship", "Aeolus", "name"]).Localize,
+            Description = ModEntry.Instance.AnyLocalizations.Bind(["Ship", "Aeolus", "desc"]).Localize,
             Ship = new()
-			{
-				ship = new()
-				{
-					hull = 6,
-					hullMax = 6,
-					shieldMaxBase = 3,
-					parts = [
-						new()
-						{
-							type = PType.empty,
-							skin = helper.Content.Ships.RegisterPart("Aeolus_EmptyLeft", new()
-							{
-								Sprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Aeolus/Aeolus_EmptyLeft.png")).Sprite
-							}).UniqueName,
-						},
+            {
+                ship = new()
+                {
+                    hull = 6,
+                    hullMax = 6,
+                    shieldMaxBase = 3,
+                    parts = [
+                        new()
+                        {
+                            type = PType.empty,
+                            skin = helper.Content.Ships.RegisterPart("Aeolus_EmptyLeft", new()
+                            {
+                                Sprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Aeolus/Aeolus_EmptyLeft.png")).Sprite
+                            }).UniqueName,
+                        },
                         new()
                         {
                             type = PType.missiles,
@@ -88,23 +91,24 @@ internal sealed class AeolusShip : IRegisterable
                             }).UniqueName,
                         },
                      ],
-				},
+                },
                 artifacts = [
                     new ShieldPrep(),
+                    new PredictiveAutopilot(),
                 ],
                 cards = [
                     new CannonColorless(),
                     new CannonColorless(),
                     new DodgeColorless(),
                     new BasicShieldColorless(),
-                    new DemoMod.Cards.PredictiveAutopilot(), //remove this once the artifact is made
                 ],
-			},
+            },
             UnderChassisSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Aeolus/Aeolus_Chassis.png")).Sprite,
             ExclusiveArtifactTypes = ArtifactTypes.ToHashSet(),
         });
 
+        DB.parts.Add("Aeolus::Aeolus.UpgradedChassis", helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Aeolus/Aeolus_ChassisLit.png")).Sprite);
         foreach (var type in RegisterableTypes)
-            AccessTools.DeclaredMethod(type, nameof(IRegisterable.Register))?.Invoke(null, [package, helper]);
+        AccessTools.DeclaredMethod(type, nameof(IRegisterable.Register))?.Invoke(null, [package, helper]);
 	}
 }

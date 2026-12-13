@@ -41,8 +41,8 @@
             "desc": "<c=attack>Attack {0}</c>. If it kills, gain a <c=cardtrait>non-temp</c> <c=card>Ponder</c>.",
             "descB": "<c=attack>Attack {0}</c>. If it kills, gain a <c=cardtrait>non-temp</c> <c=card>Ponder B</c>."
         },
-        "PredictiveAutopilot": {
-            "name": "Predictive Autopilot"
+        "EvasionProtocol": {
+            "name": "Evasion Protocol"
         },
         
         "Ponder": {
@@ -57,6 +57,14 @@
         "Lexicon": {
             "name": "LEXICON",
             "desc": "Whenever you gain a <c=card>Ponder</c> during combat, it is given the A or B upgrade, alternating."
+        },
+        "PredictiveAutopilot": {
+            "name": "PREDICTIVE AUTOPILOT",
+            "desc": "Placeholder"
+        },
+        "BlusteringManeuverModule": {
+            "name": "BLUSTERING MANEUVER MODULE",
+            "desc": "Placeholder"
         }
     },
     "Ship": {
