@@ -15,7 +15,7 @@ public class PredictiveAutopilot : Artifact, IRegisterable
             ArtifactType = MethodBase.GetCurrentMethod()!.DeclaringType!,
             Meta = new ArtifactMeta
             {
-                pools = [ArtifactPool.Common],
+                pools = [ArtifactPool.EventOnly],
                 owner = Deck.colorless,
                 unremovable = true
             },
