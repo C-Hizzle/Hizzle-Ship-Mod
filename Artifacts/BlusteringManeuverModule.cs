@@ -1,5 +1,4 @@
-﻿using DemoMod.Actions;
-using DemoMod.Cards;
+﻿using DemoMod.Cards;
 using Nanoray.PluginManager;
 using Nickel;
 using System.Collections.Generic;
