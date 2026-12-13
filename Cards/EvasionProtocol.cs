@@ -3,7 +3,7 @@ using System.Reflection;
 using Nanoray.PluginManager;
 using Nickel;
 
-namespace DemoMod.Cards;
+namespace HizzleShipMod.Cards;
 
 internal sealed class EvasionProtocol : Card, IRegisterable
 {

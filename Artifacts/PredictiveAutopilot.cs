@@ -1,10 +1,10 @@
 ﻿using System.Collections.Generic;
 using System.Reflection;
-using DemoMod.Cards;
+using HizzleShipMod.Cards;
 using Nanoray.PluginManager;
 using Nickel;
 
-namespace DemoMod.Artifacts;
+namespace HizzleShipMod.Artifacts;
 
 public class PredictiveAutopilot : Artifact, IRegisterable
 {

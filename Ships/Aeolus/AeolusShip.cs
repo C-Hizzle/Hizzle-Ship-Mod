@@ -4,10 +4,10 @@ using System.Linq;
 using HarmonyLib;
 using Nanoray.PluginManager;
 using Nickel;
-using DemoMod.Cards;
-using DemoMod.Artifacts;
+using HizzleShipMod.Cards;
+using HizzleShipMod.Artifacts;
 
-namespace DemoMod;
+namespace HizzleShipMod;
 
 internal sealed class AeolusShip : IRegisterable
 {

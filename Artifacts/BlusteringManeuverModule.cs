@@ -1,10 +1,10 @@
-﻿using DemoMod.Cards;
+﻿using HizzleShipMod.Cards;
 using Nanoray.PluginManager;
 using Nickel;
 using System.Collections.Generic;
 using System.Reflection;
 
-namespace DemoMod.Artifacts;
+namespace HizzleShipMod.Artifacts;
 
 public class BlusteringManeuverModule : Artifact, IRegisterable
 {

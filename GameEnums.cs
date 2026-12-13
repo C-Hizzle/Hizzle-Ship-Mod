@@ -1,6 +1,6 @@
 ﻿using Nanoray.EnumByNameSourceGenerator;
 
-namespace DemoMod;
+namespace HizzleShipMod;
 
 /*
  * Enumeration (enum) types in C# are internally stored as numbers.

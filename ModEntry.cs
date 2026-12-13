@@ -6,9 +6,9 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using DemoMod.External;
+using HizzleShipMod.External;
 
-namespace DemoMod;
+namespace HizzleShipMod;
 
 internal class ModEntry : SimpleMod
 {
