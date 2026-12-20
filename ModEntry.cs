@@ -20,6 +20,7 @@ internal class ModEntry : SimpleMod
 
     internal static readonly List<Type> ShipManagerTypes = [
         typeof(AeolusShip),
+        typeof(AchillesShip),
     ];
 
     internal static readonly IEnumerable<Type> RegisterableTypes = [
@@ -29,7 +30,9 @@ internal class ModEntry : SimpleMod
     public ModEntry(IPluginPackage<IModManifest> package, IModHelper helper, ILogger logger) : base(package, helper, logger)
     {
         Instance = this;
-        Harmony = new Harmony("rft.DemoMod");
+        Harmony = new Harmony("HizzleShipMod");
+
+        //KokoroApi = helper.ModRegistry.GetApi<IKokoroApi>("Shockah.Kokoro")!.V2;
 
         AnyLocalizations = new JsonLocalizationProvider(
             tokenExtractor: new SimpleLocalizationTokenExtractor(),

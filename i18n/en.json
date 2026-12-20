@@ -21,6 +21,10 @@
         "Aeolus": {
             "name": "Aeolus",
             "desc": "A light interceptor with a built-in autopilot. It's fragile, but enemy shots can go through its wings."
+        },
+        "Achilles": {
+            "name": "Achilles",
+            "desc": "Placeholder."
         }
     }
 }
