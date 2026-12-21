@@ -1,6 +1,6 @@
 ﻿using System.Collections.Generic;
 
-namespace HizzleShipMod.External;
+namespace Shockah.Kokoro;
 
 public partial interface IKokoroApi
 {

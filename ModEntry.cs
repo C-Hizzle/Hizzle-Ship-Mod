@@ -6,7 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
-using HizzleShipMod.External;
+using Shockah.Kokoro;
 
 namespace HizzleShipMod;
 
@@ -14,7 +14,7 @@ internal class ModEntry : SimpleMod
 {
     internal static ModEntry Instance { get; private set; } = null!;
     internal Harmony Harmony;
-    //internal IKokoroApi.IV2 KokoroApi;
+    internal IKokoroApi.IV2 KokoroApi;
     internal ILocalizationProvider<IReadOnlyList<string>> AnyLocalizations { get; }
     internal ILocaleBoundNonNullLocalizationProvider<IReadOnlyList<string>> Localizations { get; }
 
@@ -32,7 +32,7 @@ internal class ModEntry : SimpleMod
         Instance = this;
         Harmony = new Harmony("HizzleShipMod");
 
-        //KokoroApi = helper.ModRegistry.GetApi<IKokoroApi>("Shockah.Kokoro")!.V2;
+        KokoroApi = helper.ModRegistry.GetApi<IKokoroApi>("Shockah.Kokoro")!.V2;
 
         AnyLocalizations = new JsonLocalizationProvider(
             tokenExtractor: new SimpleLocalizationTokenExtractor(),
@@ -43,7 +43,7 @@ internal class ModEntry : SimpleMod
         );
 
 
-        foreach (var type in RegisterableTypes) //Not "AllRegisterableTypes, as that made the ship not appear. Thanks rft for the fix.
+        foreach (var type in RegisterableTypes) //Not "AllRegisterableTypes", as that made the ship not appear. Thanks rft for the fix.
             AccessTools.DeclaredMethod(type, nameof(IRegisterable.Register))?.Invoke(null, [package, helper]);
     }
         

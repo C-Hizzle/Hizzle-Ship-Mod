@@ -2,6 +2,14 @@
     "card": {
         "EvasionProtocol": {
             "name": "Evasion Protocol"
+        },
+        "VersatileSystems": {
+            "name": "Versatile Systems",
+            "desc": {
+                "None": "Choose 1 <c=cardtrait>temp</c> Basic card and add it to your hand.",
+                "A": "Choose 1 <c=cardtrait>temp</c> Basic card A and add it to your hand.",
+                "B": "Choose 1 <c=cardtrait>temp</c> Basic card B and add it to your hand."
+            }
         }
     },
     "artifact": {

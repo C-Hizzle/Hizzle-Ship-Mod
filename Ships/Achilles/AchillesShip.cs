@@ -15,6 +15,7 @@ internal sealed class AchillesShip : IRegisterable
     ];
 
     private static readonly List<Type> CardTypes = [
+        typeof(VersatileSystems),
     ];
 
     private static readonly List<Type> RegisterableTypes = [
@@ -29,7 +30,7 @@ internal sealed class AchillesShip : IRegisterable
     {
         ShipDeck = helper.Content.Decks.RegisterDeck("Achilles", new()
         {
-            Definition = new() { color = new("d5d5d5"), titleColor = Colors.black },
+            Definition = new() { color = new("e2c53e"), titleColor = Colors.black },
             DefaultCardArt = StableSpr.cards_colorless,
             BorderSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Frame/Achilles_Frame.png")).Sprite,
             Name = ModEntry.Instance.AnyLocalizations.Bind(["Ship", "Achilles", "Name"]).Localize,
@@ -54,13 +55,14 @@ internal sealed class AchillesShip : IRegisterable
                             {
                                 Sprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Achilles/Achilles_WingLeft.png")).Sprite
                             }).UniqueName,
+                            damageModifier = PDamMod.weak,
                         },
                         new()
                         {
-                            type = PType.cockpit,
-                            skin = helper.Content.Ships.RegisterPart("Achilles_Cockpit", new()
+                            type = PType.missiles,
+                            skin = helper.Content.Ships.RegisterPart("Achilles_Bay", new()
                             {
-                                Sprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Achilles/Achilles_Cockpit.png")).Sprite
+                                Sprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Achilles/Achilles_Bay.png")).Sprite
                             }).UniqueName,
                         },
                         new()
@@ -73,10 +75,10 @@ internal sealed class AchillesShip : IRegisterable
                         },
                         new()
                         {
-                            type = PType.missiles,
-                            skin = helper.Content.Ships.RegisterPart("Achilles_Bay", new()
+                            type = PType.cockpit,
+                            skin = helper.Content.Ships.RegisterPart("Achilles_Cockpit", new()
                             {
-                                Sprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Achilles/Achilles_Bay.png")).Sprite
+                                Sprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Achilles/Achilles_Cockpit.png")).Sprite
                             }).UniqueName,
                         },
                         new()
@@ -94,14 +96,16 @@ internal sealed class AchillesShip : IRegisterable
                 ],
                 cards = [
                     new CannonColorless(),
-                    new CannonColorless(),
-                    new DodgeColorless(),
-                    new BasicShieldColorless(),
+                    new VersatileSystems(),
+                    new VersatileSystems(),
+                    new VersatileSystems(),
                 ],
             },
             UnderChassisSprite = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Ship/Achilles/Achilles_Chassis.png")).Sprite,
             ExclusiveArtifactTypes = ArtifactTypes.ToHashSet(),
         });
 
+        foreach (var type in RegisterableTypes)
+            AccessTools.DeclaredMethod(type, nameof(IRegisterable.Register))?.Invoke(null, [package, helper]);
     }
 }

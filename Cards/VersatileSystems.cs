@@ -1,0 +1,66 @@
+﻿using System.Collections.Generic;
+using System.Reflection;
+using Nanoray.PluginManager;
+using Nickel;
+
+namespace HizzleShipMod.Cards;
+
+internal sealed class VersatileSystems : Card, IRegisterable
+{
+    public static void Register(IPluginPackage<IModManifest> package, IModHelper helper)
+    {
+        helper.Content.Cards.RegisterCard(new CardConfiguration
+        {
+            CardType = MethodBase.GetCurrentMethod()!.DeclaringType!,
+            Meta = new()
+            {
+                deck = AchillesShip.ShipDeck.Deck,
+                rarity = Rarity.common,
+                dontOffer = true,
+                upgradesTo = [Upgrade.A, Upgrade.B]
+            },
+            Art = helper.Content.Sprites.RegisterSprite(package.PackageRoot.GetRelativeFile("assets/Cards/hacker.png")).Sprite,
+            Name = ModEntry.Instance.AnyLocalizations.Bind(["card", "VersatileSystems", "name"]).Localize,
+        });
+    }
+
+    public override CardData GetData(State state)
+    {
+        var description = ModEntry.Instance.Localizations.Localize(["card", "VersatileSystems", "desc", upgrade.ToString()]);
+        return new() { cost = 1, exhaust = true, description = description };
+    }
+
+    public override List<CardAction> GetActions(State s, Combat c)
+        => [new Action { Upgrade = upgrade }];
+
+    private sealed class Action : CardAction
+    {
+        public Upgrade Upgrade = Upgrade.None;
+
+        public override List<Tooltip> GetTooltips(State s)
+            => [
+                new TTCard { card = new CannonColorless { upgrade = Upgrade, temporaryOverride = true} },
+                new TTCard { card = new BasicShieldColorless { upgrade = Upgrade, temporaryOverride = true} },
+                new TTCard { card = new DodgeColorless { upgrade = Upgrade, temporaryOverride = true} },
+                new TTCard { card = new DroneshiftColorless { upgrade = Upgrade, temporaryOverride = true} },
+            ];
+
+        public override Route BeginWithRoute(G g, State s, Combat c)
+        {
+            timer = 0;
+            return ModEntry.Instance.KokoroApi.CardDestination.ModifyCardReward(
+                new CardReward
+                {
+                    cards = [
+                        new CannonColorless { drawAnim = 1, flipAnim = 1, upgrade = Upgrade, temporaryOverride = true },
+                        new BasicShieldColorless { drawAnim = 1, flipAnim = 1, upgrade = Upgrade, temporaryOverride = true },
+                        new DodgeColorless { drawAnim = 1, flipAnim = 1, upgrade = Upgrade, temporaryOverride = true },
+                        new DroneshiftColorless { drawAnim = 1, flipAnim = 1, upgrade = Upgrade, temporaryOverride = true },
+                    ],
+                    canSkip = false,
+                    
+                }
+            ).SetDestination(CardDestination.Hand).AsRoute;
+        }
+    }
+}

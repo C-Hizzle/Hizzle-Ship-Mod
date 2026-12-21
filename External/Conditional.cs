@@ -2,7 +2,7 @@
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
 
-namespace HizzleShipMod.External;
+namespace Shockah.Kokoro;
 
 public partial interface IKokoroApi
 {
