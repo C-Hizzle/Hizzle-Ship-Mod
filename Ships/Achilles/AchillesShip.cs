@@ -12,6 +12,8 @@ namespace HizzleShipMod;
 internal sealed class AchillesShip : IRegisterable
 {
     private static readonly List<Type> ArtifactTypes = [
+        typeof(StreamlinedControls),
+        typeof(OptimizedPowerDistributor),
     ];
 
     private static readonly List<Type> CardTypes = [
@@ -93,9 +95,10 @@ internal sealed class AchillesShip : IRegisterable
                 },
                 artifacts = [
                     new ShieldPrep(),
+                    new StreamlinedControls(),
                 ],
                 cards = [
-                    new CannonColorless(),
+                    new DodgeColorless(),
                     new VersatileSystems(),
                     new VersatileSystems(),
                     new VersatileSystems(),

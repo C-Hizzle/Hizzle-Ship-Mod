@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Collections.Immutable;
 using System.Linq;
 using Shockah.Kokoro;
+using TheJazMaster.MoreDifficulties;
 
 namespace HizzleShipMod;
 
@@ -14,6 +15,7 @@ internal class ModEntry : SimpleMod
 {
     internal static ModEntry Instance { get; private set; } = null!;
     internal Harmony Harmony;
+    internal IMoreDifficultiesApi? MoreDifficultiesCompat;
     internal IKokoroApi.IV2 KokoroApi;
     internal ILocalizationProvider<IReadOnlyList<string>> AnyLocalizations { get; }
     internal ILocaleBoundNonNullLocalizationProvider<IReadOnlyList<string>> Localizations { get; }
@@ -31,6 +33,11 @@ internal class ModEntry : SimpleMod
     {
         Instance = this;
         Harmony = new Harmony("HizzleShipMod");
+
+        helper.ModRegistry.AwaitApi<IMoreDifficultiesApi>("TheJazMaster.MoreDifficulties", mdo =>
+        {
+            MoreDifficultiesCompat = mdo;
+        });
 
         KokoroApi = helper.ModRegistry.GetApi<IKokoroApi>("Shockah.Kokoro")!.V2;
 

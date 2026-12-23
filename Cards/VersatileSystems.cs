@@ -1,7 +1,10 @@
-﻿using System.Collections.Generic;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
 using System.Reflection;
 using Nanoray.PluginManager;
 using Nickel;
+using TheJazMaster.MoreDifficulties;
 
 namespace HizzleShipMod.Cards;
 
@@ -31,19 +34,27 @@ internal sealed class VersatileSystems : Card, IRegisterable
     }
 
     public override List<CardAction> GetActions(State s, Combat c)
-        => [new Action { Upgrade = upgrade }];
+    {
+        var artifact = (s.EnumerateAllArtifacts().OfType<HARDMODE>().FirstOrDefault((HARDMODE?)null));
+        var isfunky = (artifact?.difficulty == ModEntry.Instance.MoreDifficultiesCompat?.Difficulty1 || artifact?.difficulty == ModEntry.Instance.MoreDifficultiesCompat?.Difficulty2) && ModEntry.Instance.MoreDifficultiesCompat != null;
+        return [new Action { Upgrade = upgrade, isfunky = isfunky }]; 
+    }
 
     private sealed class Action : CardAction
     {
-        public Upgrade Upgrade = Upgrade.None;
+        public bool isfunky;
 
+        public Upgrade Upgrade = Upgrade.None;
         public override List<Tooltip> GetTooltips(State s)
-            => [
-                new TTCard { card = new CannonColorless { upgrade = Upgrade, temporaryOverride = true} },
-                new TTCard { card = new BasicShieldColorless { upgrade = Upgrade, temporaryOverride = true} },
-                new TTCard { card = new DodgeColorless { upgrade = Upgrade, temporaryOverride = true} },
-                new TTCard { card = new DroneshiftColorless { upgrade = Upgrade, temporaryOverride = true} },
-            ];
+        {
+                return GetCards().Select(card =>
+                {
+                    return new TTCard()
+                    {
+                        card = card
+                    };
+                }).ToList<Tooltip>();
+        }
 
         public override Route BeginWithRoute(G g, State s, Combat c)
         {
@@ -51,16 +62,42 @@ internal sealed class VersatileSystems : Card, IRegisterable
             return ModEntry.Instance.KokoroApi.CardDestination.ModifyCardReward(
                 new CardReward
                 {
-                    cards = [
-                        new CannonColorless { drawAnim = 1, flipAnim = 1, upgrade = Upgrade, temporaryOverride = true },
-                        new BasicShieldColorless { drawAnim = 1, flipAnim = 1, upgrade = Upgrade, temporaryOverride = true },
-                        new DodgeColorless { drawAnim = 1, flipAnim = 1, upgrade = Upgrade, temporaryOverride = true },
-                        new DroneshiftColorless { drawAnim = 1, flipAnim = 1, upgrade = Upgrade, temporaryOverride = true },
-                    ],
+                    cards = GetCards(),
                     canSkip = false,
                     
                 }
             ).SetDestination(CardDestination.Hand).AsRoute;
+        }
+
+        public List<Card> GetCards()
+        {
+            if (isfunky)
+            {
+                return new List<Card>
+                {
+                    (Card)Activator.CreateInstance(ModEntry.Instance.MoreDifficultiesCompat!.BasicOffencesCardType)!,
+                    (Card)Activator.CreateInstance(ModEntry.Instance.MoreDifficultiesCompat!.BasicDefencesCardType)!,
+                    //(Card)Activator.CreateInstance(ModEntry.Instance.MoreDifficultiesCompat!.BasicManeuversCardType)!,
+                    (Card)Activator.CreateInstance(ModEntry.Instance.MoreDifficultiesCompat!.BasicBroadcastCardType)!
+                }.Select(card =>
+                {
+                    card.drawAnim = 1;
+                    //card.flipAnim = 1;
+                    card.upgrade = Upgrade;
+                    card.temporaryOverride = true;
+                    return card;
+                }).ToList();
+            }
+            else
+            {
+                return [
+                    //drawAnim = 1, flipAnim = 1,
+                    new CannonColorless { drawAnim = 1, upgrade = Upgrade, temporaryOverride = true },
+                    new BasicShieldColorless { drawAnim = 1, upgrade = Upgrade, temporaryOverride = true },
+                    //new DodgeColorless { drawAnim = 1, upgrade = Upgrade, temporaryOverride = true },
+                    new DroneshiftColorless { drawAnim = 1, upgrade = Upgrade, temporaryOverride = true },
+                ];
+            }
         }
     }
 }
