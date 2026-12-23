@@ -4,7 +4,6 @@ using System.Linq;
 using System.Reflection;
 using Nanoray.PluginManager;
 using Nickel;
-using TheJazMaster.MoreDifficulties;
 
 namespace HizzleShipMod.Cards;
 
@@ -49,6 +48,7 @@ internal sealed class VersatileSystems : Card, IRegisterable
         {
                 return GetCards().Select(card =>
                 {
+                    card.flipAnim = 0;
                     return new TTCard()
                     {
                         card = card
@@ -64,7 +64,6 @@ internal sealed class VersatileSystems : Card, IRegisterable
                 {
                     cards = GetCards(),
                     canSkip = false,
-                    
                 }
             ).SetDestination(CardDestination.Hand).AsRoute;
         }
@@ -82,7 +81,7 @@ internal sealed class VersatileSystems : Card, IRegisterable
                 }.Select(card =>
                 {
                     card.drawAnim = 1;
-                    //card.flipAnim = 1;
+                    card.flipAnim = 1;
                     card.upgrade = Upgrade;
                     card.temporaryOverride = true;
                     return card;
@@ -91,11 +90,10 @@ internal sealed class VersatileSystems : Card, IRegisterable
             else
             {
                 return [
-                    //drawAnim = 1, flipAnim = 1,
-                    new CannonColorless { drawAnim = 1, upgrade = Upgrade, temporaryOverride = true },
-                    new BasicShieldColorless { drawAnim = 1, upgrade = Upgrade, temporaryOverride = true },
-                    //new DodgeColorless { drawAnim = 1, upgrade = Upgrade, temporaryOverride = true },
-                    new DroneshiftColorless { drawAnim = 1, upgrade = Upgrade, temporaryOverride = true },
+                    new CannonColorless { drawAnim = 1, flipAnim = 1, upgrade = Upgrade, temporaryOverride = true },
+                    new BasicShieldColorless { drawAnim = 1, flipAnim = 1, upgrade = Upgrade, temporaryOverride = true },
+                    //new DodgeColorless { drawAnim = 1, flipAnim = 1, upgrade = Upgrade, temporaryOverride = true },
+                    new DroneshiftColorless { drawAnim = 1, flipAnim = 1, upgrade = Upgrade, temporaryOverride = true },
                 ];
             }
         }
