@@ -35,7 +35,8 @@ internal sealed class VersatileSystems : Card, IRegisterable
     public override List<CardAction> GetActions(State s, Combat c)
     {
         var artifact = (s.EnumerateAllArtifacts().OfType<HARDMODE>().FirstOrDefault((HARDMODE?)null));
-        var isfunky = (artifact?.difficulty == ModEntry.Instance.MoreDifficultiesCompat?.Difficulty1 || artifact?.difficulty == ModEntry.Instance.MoreDifficultiesCompat?.Difficulty2) && ModEntry.Instance.MoreDifficultiesCompat != null;
+        var worsebasic = (s.EnumerateAllArtifacts().Any(a => a.Key() == "TheJazMaster.MoreDifficulties::WorseBasics"));
+        var isfunky = (artifact?.difficulty == ModEntry.Instance.MoreDifficultiesCompat?.Difficulty1 || artifact?.difficulty == ModEntry.Instance.MoreDifficultiesCompat?.Difficulty2 || worsebasic) && ModEntry.Instance.MoreDifficultiesCompat != null;
         return [new Action { Upgrade = upgrade, isfunky = isfunky }]; 
     }
 
