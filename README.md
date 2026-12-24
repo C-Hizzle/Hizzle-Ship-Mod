@@ -11,9 +11,9 @@ More ships are planned, and this mod is still in its early stages. Everything is
 
 Credit goes to: 
 
-Shockah for allowing me to use his code as a base, 
-rft50 for the creation of the Demomod base, and for being my primary coding consultant. I'm not good at C# and he is the main reason I'm not pulling my hair out.
-TheJazMaster for helping me with the compatibility for the More Difficulties mod.
-And the many people in the Rocket Rat Discord for helping me with making this.
+* Shockah for allowing me to use his code as a base, 
+* rft50 for the creation of the Demomod base, and for being my primary coding consultant. I'm not good at C# and he is the main reason I'm not pulling my hair out.
+* TheJazMaster for helping me with the compatibility for the More Difficulties mod.
+* And the many people in the Rocket Rat Discord for helping me with making this.
 
 Have fun.
