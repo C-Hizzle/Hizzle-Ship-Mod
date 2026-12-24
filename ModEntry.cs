@@ -21,8 +21,8 @@ internal class ModEntry : SimpleMod
     internal ILocaleBoundNonNullLocalizationProvider<IReadOnlyList<string>> Localizations { get; }
 
     internal static readonly List<Type> ShipManagerTypes = [
-        typeof(AeolusShip),
         typeof(AchillesShip),
+        typeof(AeolusShip),
     ];
 
     internal static readonly IEnumerable<Type> RegisterableTypes = [

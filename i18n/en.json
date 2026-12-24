@@ -23,6 +23,21 @@
                 "Replaces <c=artifact>PREDICTIVE AUTOPILOT</c>.",
                 "At the start of combat, adds 1 <c=card>Evasion Protocol A</c> to your hand."
             ]
+        },
+        "AchillesFlightComputer": {
+            "name": "ACHILLES FLIGHT COMPUTER",
+            "desc": "The first time <c=card>Versatile Systems</c> is played each combat, gain 1 <c=energy>ENERGY</c>."
+        },
+        "StreamlinedControls": {
+            "name": "STREAMLINED CONTROLS",
+            "desc": [
+                "(Achilles-exclusive artifact!)",
+                "Each time <c=card>Versatile Systems</c> is played, draw 1 extra card next turn."
+            ]
+        },
+        "OptimizedPowerDistributor": {
+            "name": "OPTIMIZED POWER DISTRIBUTOR",
+            "desc": "Basic Cards gain 1 additional damage, <c=status>shield</c>, <c=status>evade</c>, or <c=status>droneshift</c>, depending on the card."
         }
     },
     "Ship": {
@@ -32,7 +47,7 @@
         },
         "Achilles": {
             "name": "Achilles",
-            "desc": "Placeholder."
+            "desc": "A multi-purpose cutter with an adaptive, experimental flight computer."
         }
     }
 }

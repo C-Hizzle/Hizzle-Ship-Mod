@@ -154,4 +154,12 @@ public class OptimizedPowerDistributor : Artifact, IRegisterable
             }
         }
     }
+    public override List<Tooltip>? GetExtraTooltips()
+    {
+        List<Tooltip> list = new List<Tooltip>();
+        list.Add(new TTGlossary("status.shield"));
+        list.Add(new TTGlossary("status.evade"));
+        list.Add(new TTGlossary("status.droneShift"));
+        return list;
+    }
 }

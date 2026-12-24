@@ -1,8 +1,8 @@
 {
-  "UniqueName": "HizzleShipMod",
-  "Version": "0.1.1",
+  "UniqueName": "CHizzle.QuacxusManufacturing",
+  "Version": "0.2.0",
   "Author": "C.Hizzle",
-  "Description": "A mod adding a new ship to the game.",
+  "Description": "A mod adding some new ships to the game.",
   "RequiredApiVersion": "1.5.7",
   "EntryPointAssembly": "HizzleShipMod.dll",
   "LoadPhase": "AfterDbInit",
@@ -14,7 +14,7 @@
   ],
   "OptionalDependencies": [
     {
-      "UniqueName":  "TheJazMaster.MoreDifficulties"
+      "UniqueName": "TheJazMaster.MoreDifficulties"
     }
   ]
 }
